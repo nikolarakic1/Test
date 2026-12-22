@@ -1,0 +1,38 @@
+@model IReadOnlyList<CustomerRequest>
+@{
+    Layout = "_Desk";
+    ViewData["Title"] = "Requests";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div><h1>Customer requests</h1><small>@Model.Count total · Newest first</small></div>
+    <a class="btn btn-primary" asp-action="Create">+ New request</a>
+</div>
+@if (Model.Count == 0)
+{
+    <section class="panel text-center py-5">
+        <h2>No requests yet</h2>
+        <p>Submit a support request to see its AI analysis and routing decision.</p>
+        <a asp-action="Create">Create your first request →</a>
+    </section>
+}
+else
+{
+    <div class="panel table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Request</th><th>Priority</th><th>Status</th><th>Assigned to</th><th>Created (UTC)</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><a class="fw-bold" asp-action="Details" asp-route-id="@item.Id">@item.Title</a><br/><small>@item.FullName</small></td>
+                    <td>@(item.Analysis?.Priority.ToString() ?? "—")</td>
+                    <td><span class="pill @item.Status">@item.Status</span></td>
+                    <td>@(item.AssignedDepartment?.ToString() ?? "Unassigned")</td>
+                    <td>@item.CreatedAt.UtcDateTime.ToString("dd MMM yyyy HH:mm")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+<small>Requests are stored in memory and cleared when the application restarts.</small>

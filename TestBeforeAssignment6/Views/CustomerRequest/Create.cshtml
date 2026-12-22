@@ -1,0 +1,35 @@
+@model CreateRequestViewModel
+@{
+    Layout = "_Desk";
+    ViewData["Title"] = "New request";
+}
+<div class="mx-auto" style="max-width:740px">
+<a asp-action="Index">← All requests</a>
+<h1 class="my-4">New request</h1>
+<form class="panel" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+    <div class="row g-3 mb-3">
+        <div class="col-sm-6">
+            <label asp-for="FullName">Full name</label>
+            <input asp-for="FullName" class="form-control" autocomplete="name" required maxlength="100"/>
+            <span asp-validation-for="FullName"></span>
+        </div>
+        <div class="col-sm-6">
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" class="form-control" autocomplete="email" required maxlength="150"/>
+            <span asp-validation-for="Email"></span>
+        </div>
+    </div>
+    <label asp-for="Title">Subject</label>
+    <input asp-for="Title" class="form-control" placeholder="Charged twice for my subscription" required maxlength="150"/>
+    <span asp-validation-for="Title"></span>
+    <div class="my-3">
+        <label asp-for="Description">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="6" required maxlength="5000" placeholder="What happened and how did it affect you?"></textarea>
+        <span asp-validation-for="Description"></span>
+    </div>
+    <p><small>The subject and description go to Gemini for analysis. Leave out passwords and payment details.</small></p>
+    <button type="submit" class="btn btn-primary">Submit request</button>
+    <a asp-action="Index" class="ms-3">Cancel</a>
+</form>
+</div>

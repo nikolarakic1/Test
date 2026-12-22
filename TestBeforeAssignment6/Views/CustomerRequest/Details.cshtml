@@ -1,0 +1,46 @@
+@model CustomerRequest
+@{
+    Layout = "_Desk";
+    ViewData["Title"] = "Request details";
+}
+<a asp-action="Index">← All requests</a>
+<h1 class="mt-4">@Model.Title</h1>
+<p class="mb-4"><small>@Model.CreatedAt.UtcDateTime.ToString("dd MMM yyyy HH:mm") UTC · @Model.Id</small></p>
+<section class="panel">
+    <h2>@Model.FullName <small class="fw-normal">@Model.Email</small></h2>
+    <p class="copy mb-0">@Model.Description</p>
+</section>
+<div class="row">
+    <div class="col-md-7">
+        <section class="panel">
+            <h2>AI analysis</h2>
+            @if (Model.Analysis is { } ai)
+            {
+                <p>@ai.Summary</p>
+                <dl class="row">
+                    <dt class="col-sm-6">Category</dt><dd class="col-sm-6">@ai.Category</dd>
+                    <dt class="col-sm-6">Priority</dt><dd class="col-sm-6">@ai.Priority</dd>
+                    <dt class="col-sm-6">Sentiment</dt><dd class="col-sm-6">@ai.Sentiment</dd>
+                    <dt class="col-sm-6">Recommended team</dt><dd class="col-sm-6">@ai.RecommendedDepartment</dd>
+                    <dt class="col-sm-6">Confidence</dt><dd class="col-sm-6">@ai.ConfidenceScore.ToString("0.##%")</dd>
+                </dl>
+                <strong>Suggested action</strong>
+                <p class="mb-0">@ai.SuggestedAction</p>
+            }
+            else
+            {
+                <p class="mb-0">Analysis unavailable. Your request is saved for this session.</p>
+            }
+        </section>
+    </div>
+    <div class="col-md-5">
+        <section class="panel">
+            <h2>Routing decision</h2>
+            <span class="pill @Model.Status">@Model.Status</span>
+            <dl class="mt-4 mb-0">
+                <dt>Assigned team</dt><dd>@(Model.AssignedDepartment?.ToString() ?? "Unassigned")</dd>
+                <dt>Reason</dt><dd>@Model.DecisionReason</dd>
+            </dl>
+        </section>
+    </div>
+</div>
